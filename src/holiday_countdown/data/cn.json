@@ -1,0 +1,32 @@
+{
+  "region": "cn",
+  "name": "中国大陆",
+  "holidays": {
+    "2025": [
+      {"name": "元旦",   "date": "2025-01-01", "duration": 3, "type": "legal"},
+      {"name": "春节",   "date": "2025-01-28", "duration": 7, "type": "legal"},
+      {"name": "清明节", "date": "2025-04-05", "duration": 3, "type": "legal"},
+      {"name": "劳动节", "date": "2025-05-01", "duration": 5, "type": "legal"},
+      {"name": "端午节", "date": "2025-05-31", "duration": 3, "type": "legal"},
+      {"name": "国庆节", "date": "2025-10-01", "duration": 7, "type": "legal"},
+      {"name": "中秋节", "date": "2025-10-06", "duration": 3, "type": "legal"}
+    ],
+    "2026": [
+      {"name": "元旦",     "date": "2026-01-01", "duration": 3, "type": "legal"},
+      {"name": "春节",     "date": "2026-02-17", "duration": 7, "type": "legal"},
+      {"name": "清明节",   "date": "2026-04-05", "duration": 3, "type": "legal"},
+      {"name": "劳动节",   "date": "2026-05-01", "duration": 5, "type": "legal"},
+      {"name": "端午节",   "date": "2026-06-25", "duration": 3, "type": "legal"},
+      {"name": "国庆中秋", "date": "2026-10-01", "duration": 8, "type": "legal"}
+    ],
+    "2027": [
+      {"name": "元旦",   "date": "2027-01-01", "duration": 3, "type": "legal"},
+      {"name": "春节",   "date": "2027-02-06", "duration": 7, "type": "legal"},
+      {"name": "清明节", "date": "2027-04-05", "duration": 3, "type": "legal"},
+      {"name": "劳动节", "date": "2027-05-01", "duration": 5, "type": "legal"},
+      {"name": "端午节", "date": "2027-06-15", "duration": 3, "type": "legal"},
+      {"name": "中秋节", "date": "2027-09-23", "duration": 3, "type": "legal"},
+      {"name": "国庆节", "date": "2027-10-01", "duration": 7, "type": "legal"}
+    ]
+  }
+}
