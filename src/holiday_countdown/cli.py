@@ -1,43 +1,79 @@
 """命令行接口模块"""
 
+from datetime import date, datetime
+
 import click
-from datetime import date
-from holiday_countdown.holidays import HolidayManager
-from holiday_countdown.core import calculate_days_until, get_encouragement_message, get_message_color
+from rich.console import Console
+
+from holiday_countdown import __version__
+from holiday_countdown.core import (
+    calculate_days_until,
+    calculate_progress,
+    get_encouragement_message,
+    get_message_color,
+)
 from holiday_countdown.display import display_next_holiday, display_holiday_list
+from holiday_countdown.holidays import HolidayManager
+
+err_console = Console(stderr=True)
 
 
 @click.command()
-@click.option("--region", default="cn", help="地区代码 (cn, international)")
-@click.option("--list", "show_list", is_flag=True, help="显示所有即将到来的节假日")
+@click.version_option(version=__version__, prog_name="holiday-countdown")
+@click.option("--region", default="cn", show_default=True, help="地区代码 (cn, international)")
+@click.option("--list", "show_list", is_flag=True, help="显示本年剩余所有假期")
 def main(region: str, show_list: bool):
-    """Holiday Countdown - 帮助打工人计算距离下一个法定节假日还有多少天"""
+    """🎄 holiday-countdown — 打工人倒数神器，距离下一个法定假期还有几天？"""
     try:
         manager = HolidayManager(region)
-        current_date = date.today()
+        today = date.today()
 
         if show_list:
-            holidays = manager.get_holidays()
-            display_holiday_list(holidays, current_date)
-        else:
-            next_holiday = manager.get_next_holiday(current_date)
+            holidays = manager.get_upcoming_holidays(today, count=20)
+            display_holiday_list(holidays, today)
+            return
 
-            if next_holiday is None:
-                click.echo("😢 今年已经没有假期了...")
-                return
+        next_holiday = manager.get_next_holiday(today)
+        if next_holiday is None:
+            click.echo("😢 暂无假期数据，请等待更新...")
+            return
 
-            from datetime import datetime
-            holiday_date = datetime.strptime(next_holiday["date"], "%Y-%m-%d").date()
-            days = calculate_days_until(current_date, holiday_date)
-            message = get_encouragement_message(days)
-            color = get_message_color(days)
+        holiday_date = datetime.strptime(next_holiday["date"], "%Y-%m-%d").date()
+        days = calculate_days_until(today, holiday_date)
+        color = get_message_color(days)
+        message = get_encouragement_message(days)
 
-            display_next_holiday(next_holiday, days, color, message)
+        # 进度条：上一个假期结束日 → 下一个假期开始日
+        prev_end = manager.get_previous_holiday_end(today)
+        start = prev_end if prev_end else date(today.year, 1, 1)
+        progress = calculate_progress(start, holiday_date, today)
 
-    except FileNotFoundError as e:
-        click.echo(f"❌ 错误: {e}", err=True)
+        # 上一个假期名称（用于进度条标注）
+        prev_holiday_name = _get_prev_holiday_name(manager, today, prev_end)
+
+        display_next_holiday(next_holiday, days, color, message, progress, prev_holiday_name)
+
+    except ValueError as e:
+        err_console.print(f"❌ 错误: {e}", style="bold red")
+        raise SystemExit(1)
     except Exception as e:
-        click.echo(f"❌ 发生错误: {e}", err=True)
+        err_console.print(f"❌ 发生错误: {e}", style="bold red")
+        raise SystemExit(1)
+
+
+def _get_prev_holiday_name(manager: HolidayManager, today: date, prev_end) -> str:
+    """找出上一个假期的名称，用于进度条标注"""
+    if prev_end is None:
+        return "年初"
+    year = today.year
+    for y in [year - 1, year]:
+        year_holidays = manager._data["holidays"].get(str(y), [])
+        for h in year_holidays:
+            h_start = datetime.strptime(h["date"], "%Y-%m-%d").date()
+            h_end = date.fromordinal(h_start.toordinal() + h.get("duration", 1) - 1)
+            if h_end == prev_end:
+                return h["name"]
+    return "年初"
 
 
 if __name__ == "__main__":
