@@ -2,8 +2,7 @@
 
 > Your countdown companion to the next public holiday — never lose track of how many days until your next break.
 
-[![PyPI version](https://badge.fury.io/py/holiday-countdown.svg)](https://pypi.org/project/holiday-countdown/)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Tests](https://github.com/PerryLink/holiday-countdown/actions/workflows/test.yml/badge.svg)](https://github.com/PerryLink/holiday-countdown/actions/workflows/test.yml)
 
@@ -37,13 +36,13 @@
 Install via pip:
 
 ```bash
-pip install holiday-countdown
+pip install git+https://github.com/PerryLink/holiday-countdown.git
 ```
 
 Or via pipx (recommended for CLI tools):
 
 ```bash
-pipx install holiday-countdown
+pipx install git+https://github.com/PerryLink/holiday-countdown.git
 ```
 
 ## Usage
@@ -123,13 +122,13 @@ Licensed under the [Apache License 2.0](LICENSE).
 使用 pip 安装：
 
 ```bash
-pip install holiday-countdown
+pip install git+https://github.com/PerryLink/holiday-countdown.git
 ```
 
 推荐使用 pipx（适合 CLI 工具）：
 
 ```bash
-pipx install holiday-countdown
+pipx install git+https://github.com/PerryLink/holiday-countdown.git
 ```
 
 ## 使用方法
