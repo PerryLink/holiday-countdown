@@ -2,7 +2,8 @@
 name = "holiday-countdown"
 version = "0.1.0"
 description = "帮助打工人计算距离下一个法定节假日还有多少天"
-authors = ["Your Name <you@example.com>"]
+authors = ["PerryLink <novelnexusai@outlook.com>"]
+license = "Apache-2.0"
 readme = "README.md"
 packages = [{include = "holiday_countdown", from = "src"}]
 include = [

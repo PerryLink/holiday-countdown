@@ -57,8 +57,10 @@ def display_next_holiday(
 
 def display_holiday_list(holidays: List[Dict], current_date: date):
     """展示即将到来的假期列表"""
-    year = current_date.year
-    console.print(f"\n📅 [bold]{year}年剩余假期[/bold]\n")
+    upcoming = [h for h in holidays if h["date"] >= current_date.isoformat()]
+    years = sorted({h["date"][:4] for h in upcoming})
+    year_label = "–".join(years) if years else str(current_date.year)
+    console.print(f"\n📅 [bold]{year_label}年剩余假期[/bold]\n")
 
     table = Table(
         show_header=True,

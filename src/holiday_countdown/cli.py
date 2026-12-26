@@ -1,9 +1,11 @@
 """命令行接口模块"""
 
+import sys
 from datetime import date, datetime
 
 import click
 from rich.console import Console
+from rich.markup import escape
 
 from holiday_countdown import __version__
 from holiday_countdown.core import (
@@ -21,9 +23,17 @@ err_console = Console(stderr=True)
 @click.command()
 @click.version_option(version=__version__, prog_name="holiday-countdown")
 @click.option("--region", default="cn", show_default=True, help="地区代码 (cn, international)")
-@click.option("--list", "show_list", is_flag=True, help="显示本年剩余所有假期")
+@click.option("--list", "show_list", is_flag=True, help="显示即将到来的假期列表")
 def main(region: str, show_list: bool):
     """🎄 holiday-countdown — 打工人倒数神器，距离下一个法定假期还有几天？"""
+    # On Windows the default console encoding may be GBK/CP936 which cannot
+    # encode emoji.  Reconfigure stdout to UTF-8 when the stream supports it
+    # (real file objects do; Click's CliRunner BytesIO wrapper does not).
+    if sys.platform == "win32" and hasattr(sys.stdout, "reconfigure"):
+        try:
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
     try:
         manager = HolidayManager(region)
         today = date.today()
@@ -54,10 +64,10 @@ def main(region: str, show_list: bool):
         display_next_holiday(next_holiday, days, color, message, progress, prev_holiday_name)
 
     except ValueError as e:
-        err_console.print(f"❌ 错误: {e}", style="bold red")
+        err_console.print(f"❌ 错误: {escape(str(e))}", style="bold red")
         raise SystemExit(1)
     except Exception as e:
-        err_console.print(f"❌ 发生错误: {e}", style="bold red")
+        err_console.print(f"❌ 发生错误: {escape(str(e))}", style="bold red")
         raise SystemExit(1)
 
 
